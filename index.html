@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/p5@1.11.10/lib/p5.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/p5@1.11.10/lib/addons/p5.sound.min.js"></script>
+  </head>
+  <body>
+    <main>
+      <div id="monthWheel">
+        <div class="description">
+          <h2>The wheel of months</h2>
+          <p>
+            use the arrows to navigate through months, for now. <br />
+            the final interaction will be by scroll or drag
+          </p>
+        </div>
+      </div>
+      <div class="time">
+        <div id="date-moon">
+          <p id="moon-phase"></p>
+          <p id="current-date"></p>
+          <p id="current-time"></p>
+        </div>
+      </div>
+      <div class="month">November</div>
+      <div class="tarot">
+        <img src="icons\tarot.jpg" />
+        <div class="description">
+          <h2>The wheel of fortune</h2>
+          <p>
+            Represents cycles, destiny, and
+            change, often signifying a turning point in life due to unexpected
+            events, good or bad. It is a reminder that life is in constant motion.
+          </p>
+        </div>
+      </div>
+      <div class="birds"></div>
+      <div class="chineseTime">
+        <img src="icons\gastroenterology.svg" />
+        <h3>Pericardium</h3>
+        <p>Protection, Light reading, sex, Self love</p>
+        <div class="description">
+          <h2>Chinese Body Clock</h2>
+          <p>here you will see the next body highlight according to the time</p>
+        </div>
+      </div>
+      <div class="menstrual">
+        <img src="icons\Menstrual_cycle.svg.png" />
+        <div class="description">
+          <h2>Menstruation Cycle</h2>
+          <p>
+            here you will see when my next period starts or add your own cycle
+          </p>
+        </div>
+      </div>
+      <div class="circadian">
+        <img src="icons\circadian.jpg" />
+        <div class="description">
+          <h2>Circadian Time</h2>
+          <p>
+            here you will see the next body highlight according to the time &
+            west medicine
+          </p>
+        </div>
+      </div>
+      <div class="poem">
+        <p>
+          “When in summer, I forget about the winter <br />
+          When I'm happy, I forget about the blue <br />
+          When I'm in love, I forget that I was lonely<br />
+          When I realize, I'm a bit forgetful”<br />
+          <br />
+          -Song by Yaeji ‧ 2020
+        </p>
+      </div>
+    </main>
+    <script src="monthWheel.js"></script>
+    <script>
+      function updateDateTimeMoon() {
+        const now = new Date();
+        document.getElementById("current-date").textContent =
+          now.toLocaleDateString(undefined, {
+            weekday: "long",
+            year: "numeric",
+            month: "long",
+            day: "numeric",
+          });
+        document.getElementById("current-time").textContent =
+          now.toLocaleTimeString();
+
+        // Moon phase calculation (simple, not astronomical)
+        // Reference new moon: Jan 6, 2000 18:14 UTC
+        const knownNewMoon = new Date(Date.UTC(2000, 0, 6, 18, 14));
+        const synodicMonth = 29.530588853; // days
+        const diff = (now - knownNewMoon) / (1000 * 60 * 60 * 24);
+        const phase = diff % synodicMonth;
+        let phaseName = "";
+        if (phase < 1.84566) phaseName = "New Moon 🌑";
+        else if (phase < 5.53699) phaseName = "Waxing Crescent 🌒";
+        else if (phase < 9.22831) phaseName = "First Quarter 🌓";
+        else if (phase < 12.91963) phaseName = "Waxing Gibbous 🌔";
+        else if (phase < 16.61096) phaseName = "Full Moon 🌕";
+        else if (phase < 20.30228) phaseName = "Waning Gibbous 🌖";
+        else if (phase < 23.99361) phaseName = "Last Quarter 🌗";
+        else if (phase < 27.68493) phaseName = "Waning Crescent 🌘";
+        else phaseName = "New Moon 🌑";
+        document.getElementById("moon-phase").textContent = phaseName;
+      }
+      updateDateTimeMoon();
+      setInterval(updateDateTimeMoon, 1000);
+    </script>
+  </body>
+</html>
